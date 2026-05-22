@@ -15,11 +15,21 @@ const user = require('./routes/userRoute');
 const product = require('./routes/productRoute');
 const order = require('./routes/orderRoute');
 const payment = require('./routes/paymentRoute');
+const notes = require('./routes/notesRoute');
 
 app.use('/api/v1', user);
 app.use('/api/v1', product);
 app.use('/api/v1', order);
 app.use('/api/v1', payment);
+app.use('/api/v1', notes);
+
+// Serve static files from public directory
+app.use('/public', express.static(path.join(__dirname, 'server/public')));
+
+// Notes app page
+app.get('/notes', (req, res) => {
+    res.sendFile(path.join(__dirname, 'server/public/notes.html'));
+});
 
 // deployment
 __dirname = path.resolve();
